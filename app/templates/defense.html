@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор замен · {{ version }}</title>
+<link rel="stylesheet" href="/static/manager.css">
+<style>
+.entry{margin:auto}header{max-width:820px;margin:0 auto 18px}
+select,input[type=number]{font:inherit;color:inherit;padding:9px;border:1px solid #aebfc6;border-radius:6px;max-width:100%;width:100%;background:white}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}
+#fields label{min-width:0}select{margin-top:5px}
+#sample div{padding:7px;background:#eff6f6;margin:3px 0;overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:default}
+</style></head><body><main>
+<header><h1>Подбор замен · {{ version }}</h1></header>
+<form class="entry" method="post" enctype="multipart/form-data">
+<label for="query">Запрос или список · одна позиция на строку</label>
+<textarea name="query" id="query" rows="3" placeholder="Например, труба бесшовная группа 2 159х8 К52"></textarea>
+<label for="book">Или загрузите XLSX или CSV</label>
+<p>Файл имеет приоритет над текстом. CSV в UTF-8 или Windows-1251. Для списка без заголовков укажите строку 0.</p>
+<input id="book" name="file" type="file" accept=".xlsx,.csv">
+<button type="button" class="link" id="clear" hidden>Убрать файл</button>
+<div id="csvbox" hidden><label>Разделитель CSV<select name="separator">
+<option value="">Автоматически</option><option value=";">Точка с запятой</option>
+<option value=",">Запятая</option><option value="tab">Табуляция</option><option value="|">Вертикальная черта</option>
+</select></label></div>
+<section hidden id="settings">
+<div id="fields">
+<label>Лист<select name="sheet"></select></label>
+<label>Строка заголовков<input name="header" min="0" type="number"></label>
+<label>Наименования<select name="column"></select></label>
+</div>
+<strong>Предпросмотр · исходные строки</strong>
+<div id="sample"></div>
+</section>
+<p id="status" role="status">{{ error or '' }}</p>
+<div class="actions"><button id="submit">Подобрать замены</button>
+<button class="link" name="example" value="2023" formnovalidate>Открыть пример на 80 позиций</button></div>
+</form></main>
+<script>
+const form=document.querySelector('form'), {sheet,header,column,file}=form.elements;
+const get=id=>document.getElementById(id);
+let generation=0;
+function fill(select,items,value,numbered=false){
+  select.replaceChildren(...items.map((s,i)=>new Option(s,numbered?i+1:s)));
+  select.value=value;
+}
+async function preview(event){
+  const turn=++generation, has=!!file.files.length;
+  get('sample').replaceChildren();
+  get('clear').hidden=!has;
+  get('submit').disabled=has;
+  get('status').textContent=has?'Читаем книгу…':'';
+  if(event.target===file){
+    get('csvbox').hidden=!file.files[0]?.name.toLowerCase().endsWith('.csv');
+    form.elements.separator.value='';
+    get('settings').hidden=true;
+    sheet.replaceChildren(); header.value=''; column.replaceChildren();
+  }
+  if(!has) return;
+  const data=new FormData(form);
+  if(event.target===sheet) data.delete('header');
+  if(event.target!==column) data.delete('column');
+  try{
+    const response=await fetch('/preview',{method:'POST',body:data});
+    if(response.status===413) throw Error('Размер файла превышает 16 МБ.');
+    const info=await response.json();
+    if(turn!==generation) return;
+    if(!response.ok) throw Error(info.error);
+    fill(sheet,info.sheets,info.sheet);
+    header.value=info.header;
+    fill(column,info.columns,info.column,true);
+    get('settings').hidden=false;
+    for(const [n,text] of info.sample){
+      const line=document.createElement('div');
+      line.textContent=n+' · '+text;
+      get('sample').append(line);
+    }
+    get('status').textContent=info.count?'Позиций в подборе: '+info.count+'. Показаны первые '+info.sample.length+'.':'Нет текстовых позиций. Проверьте лист, строку и столбец.';
+    get('submit').disabled=!info.count;
+  }catch(e){if(turn===generation)get('status').textContent=e.message;}
+}
+for(const input of [file,sheet,column,form.elements.separator]) input.onchange=preview;
+header.oninput=()=>{generation++;get('submit').disabled=true;get('status').textContent='Нажмите Enter или перейдите к выбору столбца.';};
+header.onchange=preview;
+header.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();header.blur();}};
+get('clear').onclick=()=>{file.value='';preview({target:file})};
+</script></body></html>

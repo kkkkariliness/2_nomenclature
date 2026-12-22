@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор замен</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='manager.css') }}">
+</head>
+<body>
+<main>
+<header><h1>Подбор замен</h1>
+{% if rows %}<a href="/">Новый подбор</a>{% endif %}</header>
+{% if not rows %}
+<form method="post" enctype="multipart/form-data" class="entry">
+<label for="query">Запрос клиента</label>
+<textarea id="query" name="query" rows="3" placeholder="Например, труба бесшовная группа 2 159х8 К52"></textarea>
+<label for="book">Или список из Excel</label>
+<p>Необходимо выбрать XLSX со столбцом «Полное наименование МТР». Файл имеет приоритет над текстом.</p>
+<input id="book" type="file" name="file" accept=".xlsx" aria-label="Книга запросов">
+{% if error %}<p role="alert" class="warn">{{ error }}</p>{% endif %}
+<div class="actions"><button>Подобрать замены</button>
+<button class="link" name="example" value="2023">Открыть пример на 80 позиций</button></div>
+</form>
+{% else %}
+<form method="post" action="/export" id="results">
+<input type="hidden" name="token" value="{{ token }}">
+<div class="tools">
+<nav aria-label="Фильтр по статусу">
+{% for key, label in [('all','Все'),('ok','Без замечаний'),('review','Проверить'),('empty','Нет замены'),('edited','Изменены')] %}
+<button type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }} <b></b></button>
+{% endfor %}
+</nav>
+<div class="actions">
+<input type="search" placeholder="Поиск по запросу, замене, лоту" aria-label="Поиск по позициям">
+<span id="count" aria-live="polite"></span>
+<button class="download">Скачать все · {{ rows|length }}</button>
+</div>
+</div>
+<div class="table">
+<div class="columns"><span>Строка</span><span>Запрос клиента</span><span>Итоговая формулировка</span><span>Статус</span></div>
+{% for row in rows %}
+{% set i = loop.index0 %}
+<details {% if rows|length == 1 %}open{% endif %}>
+<summary>
+<span class="number">{{ row.number }}</span>
+<span class="request">{{ row.name }}</span>
+<span class="preview">{{ row.options[0].text or 'Нет подходящего варианта' }}</span>
+<span class="state"></span>
+</summary>
+<article>
+{% if row.ids[0] %}<small>Лот {{ row.ids[0] }} · Позиция {{ row.ids[1] }} · Код МТР {{ row.ids[2] or '–' }}</small>{% endif %}
+<h2>{{ row.name }}</h2>
+{% for option in row.options %}
+<label class="choice">
+<input type="radio" name="choice{{ i }}" value="{{ loop.index0 }}" data-text="{{ option.text }}" data-state="{{ 'empty' if not option.text else 'review' if option.reasons else 'ok' }}" {% if loop.first %}checked{% endif %}>
+<span>{{ option.text or 'Нет подходящего варианта' }}
+{% if option.text %}<small>Сходство запросов {{ "%.0f"|format(option.confidence * 100) }} %</small>{% endif %}
+{% if option.reasons %}<small class="warn">Требует проверки · {{ option.reasons|join(" · ") }}</small>{% endif %}
+</span>
+</label>
+{% endfor %}
+<label>Итоговая формулировка<textarea name="edit{{ i }}" rows="3" maxlength="32767">{{ row.options[0].text }}</textarea></label>
+<button type="button" class="link close">Свернуть строку</button>
+</article>
+</details>
+{% endfor %}
+<p hidden id="none">По этому фильтру позиций нет. <button type="button" class="link">Сбросить фильтры</button></p>
+</div>
+</form>
+<script src="{{ url_for('static', filename='manager.js') }}"></script>
+{% endif %}
+</main>
+</body>
+</html>

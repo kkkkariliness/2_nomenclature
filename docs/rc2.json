@@ -1,0 +1,425 @@
+{
+  "candidate": "TZ2-RC2-2026-12-13",
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.7.2",
+    "sacrebleu": "2.6.0",
+    "rapidfuzz": "3.14.7",
+    "flask": "3.1.3",
+    "pytest": "9.2.0",
+    "lxml": "6.2.1"
+  },
+  "config": {
+    "seed": 42,
+    "folds": 5,
+    "train": 347,
+    "validation": 75,
+    "analyzer": "char_wb",
+    "ngram_range": [
+      2,
+      4
+    ],
+    "neighbors": 8,
+    "limit": 3,
+    "minimum_similarity": 0.3,
+    "review_similarity": 0.85,
+    "alternative_penalty": 0.1,
+    "em_min": 0.55,
+    "cer_max": 0.15,
+    "review_min": 0.5,
+    "baseline": "transfer"
+  },
+  "sha256": {
+    "requirements-manager.txt": "2e7aed3a8e5515d9b401dcb9054caccd54b3a5fcfbbbfb0844d2d7e9b30f4224",
+    "scripts/measure.py": "c6c3e7ea9029e2f0d3b1a6c94c7014e8d01e3bd2eeb4354986df2e1202099e3a",
+    "scripts/replacements.py": "3813c97a911048b1ea3a61f2725efe4b5c58195c48f929fa5ee5c77b86d55b1e",
+    "scripts/verify_rc2.py": "1e1d380802084fc616e6071fb7fb8cb973eb27e403b9f8b2b16e69d453662632",
+    "app/manager.py": "348423112896b7e9296130c5645db36bc6d0330931b8c40852d6d15fd1c769c3",
+    "app/__init__.py": "2dabd6d5423dbe7d106c51ed1bb3df300405a3fa65a97fec475abfc42dd9dc51",
+    "app/templates/manager.html": "79c99f39ba8246d430dfed946946966ff31d6a6271a56d0e987510378cd92da1",
+    "app/static/manager.js": "8b0bb80b9cbb0da3713cbfef6406c367d61908ebe00aa18fc0170f436b6b5cd8",
+    "app/static/manager.css": "e4bbee4e45ea07e69b4c834ab4dcc6885a2d04f708d871f20e63818b0f5ab144",
+    "tests/test_review.py": "6e4e52510b0c1c89120b60524955506ef3b011659df0e585e7cd03e27b792441",
+    "tests/test_manager.py": "7c6e7f5d5d3e45abc773387edbb9971e5024a1bc08451ed10c051c362880dcad",
+    "tests/test_replacements.py": "d78d2b51e858dff0ad721617d127eb05f3ff19efdd31c38eed68f81f07c0a0e1",
+    "tests/test_extract.py": "155816b3a207d481c1a3481d38201bbde94f1c39fd230c4a22abde146270f814",
+    "tests/test_tfidf_search.py": "0dc1d4334f284d7910a629c160bc9ad07bb5991761b4f11113ce74d9bc4e24f5",
+    "tests/test_normalize.py": "c6ff3a2040da1c60ce265141ed909db8a11d31e11ba6bcc0a92b6abf902ed36d",
+    "pytest.ini": "b160d82f7811555051f8966d8e02750a985227c1d022208c784e606946f2eada",
+    "core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/abbreviations.py": "9d623e8c84f82b143bfeef7fe36d1fecde736361858807b036379d7a99bf4416",
+    "core/catalog.py": "3ec0b8fbd11ec127ab44d84df3195de44fbffd7a467b34e35b5d5ec724f27480",
+    "core/config_builder.py": "9c4d21fa95e8dd90f5139fe8045c0e7ba4f078cc25820a055269d565a685af85",
+    "core/evaluation.py": "0c3084e7da1837fee2b82c9923aaf79de70fda9b36b6c212ff2b6c483d816c28",
+    "core/extract.py": "42ec783bf477419d8f2a9d48d3375b68ddd32835eaec469e888e92b2a62739a2",
+    "core/loader.py": "ade53068ad2f68202965dfe8607e308856313bd8bb9d8328c35ee7fb6aee7cd6",
+    "core/normalize.py": "ae09704a2a8d7411fe94e9df63e00d68e19e078f2912c760c2ebdebe0d068a11",
+    "core/ranker.py": "11cc0adbded979f72e81009ceb01c4b698fbeceb3d8d314af42a0c7c442f5f34",
+    "core/search.py": "bd80766d1b1f332e17ea67e417c9ea7dab58dd8f2096788dc44bf11c298b6e6b",
+    "core/semantic_search.py": "40d364193208edc932dbfc5ebe53c529836ace03d96797f6c7051fc09cae4520",
+    "core/service.py": "37c7c3506e36463b20fe218460f5d87c740b992a60c90c6a73b56a9022fb1fd7",
+    "core/supplier.py": "757368558df87eff1a133a935235c35969c44eadf9180f6625ea454a2c570832",
+    "core/tfidf_search.py": "5cc5a4ea91cd68cd9163ae602d59627719fe0124512ca71eb743b2f699c9519b",
+    "data/processed/replacements/train.jsonl": "9369d7eeb3767b15c7b493c4c0963e272a73d868048361809d37cfa8a4df8e7b",
+    "data/processed/replacements/validation.jsonl": "891cf55d25bb052abb92c253c1680631dda1ccfd76a6113776730327e3554488"
+  },
+  "expected": {
+    "validation": {
+      "tfidf": {
+        "n": 75,
+        "hits": 6,
+        "em": 8.0,
+        "cer": 28.72,
+        "chrf": 80.88,
+        "flagged": 75,
+        "false_flags": 6,
+        "fpr": 100.0,
+        "caught": 69,
+        "recall": 100.0
+      },
+      "transfer": {
+        "n": 75,
+        "hits": 53,
+        "em": 70.67,
+        "cer": 25.21,
+        "chrf": 89.89,
+        "flagged": 63,
+        "false_flags": 42,
+        "fpr": 79.25,
+        "caught": 21,
+        "recall": 95.45
+      },
+      "extended": {
+        "n": 75,
+        "hits": 60,
+        "em": 80.0,
+        "cer": 24.87,
+        "chrf": 91.23,
+        "flagged": 57,
+        "false_flags": 44,
+        "fpr": 73.33,
+        "caught": 13,
+        "recall": 86.67
+      },
+      "supplier": {
+        "n": 75,
+        "hits": 60,
+        "em": 80.0,
+        "cer": 6.54,
+        "chrf": 92.85,
+        "flagged": 48,
+        "false_flags": 35,
+        "fpr": 58.33,
+        "caught": 13,
+        "recall": 86.67
+      }
+    },
+    "cv": {
+      "tfidf": {
+        "n": 422,
+        "hits": 34,
+        "em": 8.06,
+        "cer": 20.93,
+        "chrf": 79.73,
+        "flagged": 421,
+        "false_flags": 34,
+        "fpr": 100.0,
+        "caught": 387,
+        "recall": 99.74
+      },
+      "transfer": {
+        "n": 422,
+        "hits": 275,
+        "em": 65.17,
+        "cer": 17.47,
+        "chrf": 88.31,
+        "flagged": 351,
+        "false_flags": 216,
+        "fpr": 78.55,
+        "caught": 135,
+        "recall": 91.84
+      },
+      "extended": {
+        "n": 422,
+        "hits": 299,
+        "em": 70.85,
+        "cer": 17.16,
+        "chrf": 89.54,
+        "flagged": 329,
+        "false_flags": 222,
+        "fpr": 74.25,
+        "caught": 107,
+        "recall": 86.99
+      },
+      "supplier": {
+        "n": 422,
+        "hits": 298,
+        "em": 70.62,
+        "cer": 9.57,
+        "chrf": 89.95,
+        "flagged": 271,
+        "false_flags": 168,
+        "fpr": 56.38,
+        "caught": 103,
+        "recall": 83.06
+      }
+    },
+    "folds": [
+      {
+        "tfidf": {
+          "n": 85,
+          "hits": 9,
+          "em": 10.59,
+          "cer": 13.48,
+          "chrf": 80.14,
+          "flagged": 85,
+          "false_flags": 9,
+          "fpr": 100.0,
+          "caught": 76,
+          "recall": 100.0
+        },
+        "transfer": {
+          "n": 85,
+          "hits": 58,
+          "em": 68.24,
+          "cer": 10.21,
+          "chrf": 88.52,
+          "flagged": 66,
+          "false_flags": 41,
+          "fpr": 70.69,
+          "caught": 25,
+          "recall": 92.59
+        },
+        "extended": {
+          "n": 85,
+          "hits": 62,
+          "em": 72.94,
+          "cer": 9.99,
+          "chrf": 89.39,
+          "flagged": 64,
+          "false_flags": 43,
+          "fpr": 69.35,
+          "caught": 21,
+          "recall": 91.3
+        },
+        "supplier": {
+          "n": 85,
+          "hits": 65,
+          "em": 76.47,
+          "cer": 8.42,
+          "chrf": 89.96,
+          "flagged": 50,
+          "false_flags": 30,
+          "fpr": 46.15,
+          "caught": 20,
+          "recall": 100.0
+        }
+      },
+      {
+        "tfidf": {
+          "n": 85,
+          "hits": 5,
+          "em": 5.88,
+          "cer": 22.49,
+          "chrf": 78.52,
+          "flagged": 85,
+          "false_flags": 5,
+          "fpr": 100.0,
+          "caught": 80,
+          "recall": 100.0
+        },
+        "transfer": {
+          "n": 85,
+          "hits": 58,
+          "em": 68.24,
+          "cer": 18.73,
+          "chrf": 87.92,
+          "flagged": 74,
+          "false_flags": 48,
+          "fpr": 82.76,
+          "caught": 26,
+          "recall": 96.3
+        },
+        "extended": {
+          "n": 85,
+          "hits": 64,
+          "em": 75.29,
+          "cer": 18.34,
+          "chrf": 89.39,
+          "flagged": 70,
+          "false_flags": 50,
+          "fpr": 78.12,
+          "caught": 20,
+          "recall": 95.24
+        },
+        "supplier": {
+          "n": 85,
+          "hits": 63,
+          "em": 74.12,
+          "cer": 9.43,
+          "chrf": 90.13,
+          "flagged": 58,
+          "false_flags": 40,
+          "fpr": 63.49,
+          "caught": 18,
+          "recall": 81.82
+        }
+      },
+      {
+        "tfidf": {
+          "n": 84,
+          "hits": 7,
+          "em": 8.33,
+          "cer": 10.33,
+          "chrf": 82.9,
+          "flagged": 84,
+          "false_flags": 7,
+          "fpr": 100.0,
+          "caught": 77,
+          "recall": 100.0
+        },
+        "transfer": {
+          "n": 84,
+          "hits": 57,
+          "em": 67.86,
+          "cer": 6.52,
+          "chrf": 92.28,
+          "flagged": 70,
+          "false_flags": 44,
+          "fpr": 77.19,
+          "caught": 26,
+          "recall": 96.3
+        },
+        "extended": {
+          "n": 84,
+          "hits": 65,
+          "em": 77.38,
+          "cer": 6.16,
+          "chrf": 93.82,
+          "flagged": 64,
+          "false_flags": 47,
+          "fpr": 72.31,
+          "caught": 17,
+          "recall": 89.47
+        },
+        "supplier": {
+          "n": 84,
+          "hits": 60,
+          "em": 71.43,
+          "cer": 6.28,
+          "chrf": 93.67,
+          "flagged": 55,
+          "false_flags": 36,
+          "fpr": 60.0,
+          "caught": 19,
+          "recall": 79.17
+        }
+      },
+      {
+        "tfidf": {
+          "n": 84,
+          "hits": 8,
+          "em": 9.52,
+          "cer": 28.13,
+          "chrf": 81.18,
+          "flagged": 84,
+          "false_flags": 8,
+          "fpr": 100.0,
+          "caught": 76,
+          "recall": 100.0
+        },
+        "transfer": {
+          "n": 84,
+          "hits": 54,
+          "em": 64.29,
+          "cer": 24.84,
+          "chrf": 88.83,
+          "flagged": 71,
+          "false_flags": 45,
+          "fpr": 83.33,
+          "caught": 26,
+          "recall": 86.67
+        },
+        "extended": {
+          "n": 84,
+          "hits": 56,
+          "em": 66.67,
+          "cer": 24.63,
+          "chrf": 89.57,
+          "flagged": 67,
+          "false_flags": 44,
+          "fpr": 78.57,
+          "caught": 23,
+          "recall": 82.14
+        },
+        "supplier": {
+          "n": 84,
+          "hits": 54,
+          "em": 64.29,
+          "cer": 10.72,
+          "chrf": 88.9,
+          "flagged": 56,
+          "false_flags": 31,
+          "fpr": 57.41,
+          "caught": 25,
+          "recall": 83.33
+        }
+      },
+      {
+        "tfidf": {
+          "n": 84,
+          "hits": 5,
+          "em": 5.95,
+          "cer": 30.28,
+          "chrf": 75.94,
+          "flagged": 83,
+          "false_flags": 5,
+          "fpr": 100.0,
+          "caught": 78,
+          "recall": 98.73
+        },
+        "transfer": {
+          "n": 84,
+          "hits": 48,
+          "em": 57.14,
+          "cer": 27.14,
+          "chrf": 84.01,
+          "flagged": 70,
+          "false_flags": 38,
+          "fpr": 79.17,
+          "caught": 32,
+          "recall": 88.89
+        },
+        "extended": {
+          "n": 84,
+          "hits": 52,
+          "em": 61.9,
+          "cer": 26.75,
+          "chrf": 85.55,
+          "flagged": 64,
+          "false_flags": 38,
+          "fpr": 73.08,
+          "caught": 26,
+          "recall": 81.25
+        },
+        "supplier": {
+          "n": 84,
+          "hits": 56,
+          "em": 66.67,
+          "cer": 13.02,
+          "chrf": 87.1,
+          "flagged": 52,
+          "false_flags": 31,
+          "fpr": 55.36,
+          "caught": 21,
+          "recall": 75.0
+        }
+      }
+    ],
+    "predictions": "7d6f9b7b1af5d2507903df17b213be1aafc8a8d73f4ad3df4ed0c89ff2402c7f"
+  }
+}

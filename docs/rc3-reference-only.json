@@ -1,0 +1,43 @@
+{
+  "status": "Справочно на прежнем тесте RC2. Независимой приёмки RC3 не было.",
+  "original_sha256": "07b2c3ec0fd2d32de5246a200f4fb20006ec0f31253801b9ab2f67a90ba32847",
+  "rc3_predictions_sha256": "d909d3320cfc62f876acca68ed4321e096e4220f7daeddb02a98f65ec7c01276",
+  "rc2": {
+    "n": 75,
+    "hits": 48,
+    "em": 64.0,
+    "cer": 15.26,
+    "chrf": 84.52,
+    "flagged": 43,
+    "false_flags": 23,
+    "fpr": 47.92,
+    "caught": 20,
+    "recall": 74.07
+  },
+  "transfer": {
+    "n": 75,
+    "hits": 47,
+    "em": 62.67,
+    "cer": 38.21,
+    "chrf": 86.22,
+    "flagged": 60,
+    "false_flags": 34,
+    "fpr": 72.34,
+    "caught": 26,
+    "recall": 92.86
+  },
+  "rc3": {
+    "n": 75,
+    "hits": 49,
+    "em": 65.33,
+    "cer": 15.45,
+    "chrf": 84.15,
+    "flagged": 46,
+    "false_flags": 26,
+    "fpr": 53.06,
+    "caught": 20,
+    "recall": 76.92
+  },
+  "fixed": 1,
+  "lost": 0
+}

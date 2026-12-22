@@ -1,0 +1,7 @@
+{
+  "test_sha256": "8dbd5d24b91405dfdb22f64535354f7ca9c9565ee6dfcd8ad2dcf0966df8057e",
+  "report_sha256": "07b2c3ec0fd2d32de5246a200f4fb20006ec0f31253801b9ab2f67a90ba32847",
+  "wall_seconds": 6.475,
+  "threads": 1,
+  "seed": 42
+}
